@@ -6,21 +6,21 @@ const RatingStars = () => {
   const [hover, setHover] = useState(0);
 
   return (
-    <div className="flex gap-1">
+    <div role="group" aria-label="Avaliar testemunho" className="flex text-stone-700">
       {[...Array(5)].map((_, index) => {
         const current = index + 1;
         return (
           <button
             key={index}
-            type="button"
+            type="button" className="grid size-11 place-items-center rounded-full hover:bg-primary" aria-pressed={rating === current} aria-label={current + " de 5 estrelas"}
             onClick={() => setRating(current)}
             onMouseEnter={() => setHover(current)}
             onMouseLeave={() => setHover(0)}
           >
             <Star
               size={22}
-              fill={current <= (hover || rating) ? "#facc15" : "none"}
-              stroke="#facc15"
+              fill={current <= (hover || rating) ? "currentColor" : "none"}
+              stroke="currentColor"
             />
           </button>
         );

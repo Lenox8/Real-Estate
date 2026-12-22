@@ -5,20 +5,16 @@ import Header from './components/header/Header'
 import Projects from './components/projectos/Projects'
 import Testimonials from './components/testimonials/Testimonials'
 
-function App() {
-
-
+export default function App() {
   return (
     <>
-     <main>
       <Header />
-      <About />
-      <Projects />
-      <Testimonials />
+      <main>
+        <Projects />
+        <About />
+        <Testimonials />
+      </main>
       <Footer />
-     </main>
     </>
   )
 }
-
-export default App

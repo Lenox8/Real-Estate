@@ -1,18 +1,22 @@
+import { ArrowDownRight, MapPin } from "lucide-react"
+import { Button } from "../ui/button"
+import { Link } from "react-router-dom"
 
-import { Button } from "../ui/button";
-
-const Hero = () => {
+export default function Hero() {
   return (
-    <div className="mx-auto container flex flex-col items-center justify-center mt-35">
-      <h1 className="select-none text-white text-[30px] lg:text-[64px] md:text-[50px]  font-semibold max-w-[850px] text-center tracking-normal" data-aos="fade-up-left">
-       Explore the best homes in Maputo
+    <div className="wrap-site motion-safe:animate-in motion-safe:fade-in duration-700 flex flex-1 flex-col items-start justify-center py-14">
+      <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[.16em]">
+        <MapPin size={18} className="text-primary" /> Maputo, Moçambique
+      </p>
+      <h1 className="mt-6 text-[clamp(2.75rem,6.2vw,6rem)] font-medium leading-[1.06] tracking-[-.055em]">
+        Encontre a sua<br />casa em <em className="font-serif font-normal">Maputo</em><span className="text-primary">.</span>
       </h1>
-      <div className="flex gap-6 mt-10" data-aos="fade-up-left" data-aos-duration="2000">
-        <Button variant='outline' size='lg' className="cursor-pointer bg-transparent text-white">Projects</Button>
-        <Button variant='outline' size='lg' className="cursor-pointer hover:bg-blue-500">Contact Us</Button>
+      <div className="mt-9 flex flex-wrap gap-3">
+        <Button asChild className="h-13 rounded-full px-5 sm:px-7"><a href="#projects">Ver imóveis <ArrowDownRight /></a></Button>
+        <Button asChild className="h-13 rounded-full border border-white/75 bg-black/20 px-5 text-white hover:bg-white hover:text-black sm:px-7">
+          <Link to="/contact">Fale connosco</Link>
+        </Button>
       </div>
     </div>
-  );
-};
-
-export default Hero;
+  )
+}

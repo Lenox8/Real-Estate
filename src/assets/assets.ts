@@ -14,6 +14,7 @@ import apartment5 from './apartament5.jpg'
 import apartament6 from './apartament6.jpg'
 import testemunha1 from './testemunha1.png'
 import testemunha2 from './testemunha2.png'
+import testemunha4 from './testemunha4.jpg'
 import testemunha3 from './testemunha3.png'
 
 export const assets = {
@@ -35,39 +36,45 @@ export const assets = {
 
 export const projectsData = [
     {
-      title: "Skyline Haven",
-      price: "$2,50,000",
-      location: "Miami",
+      title: "Residência Acácia",
+      slug: "residencia-acacia",
+      price: "12 500 000 MT",
+      location: "Polana Cimento, Maputo",
       image: apartament1
     },
     {
-      title: "San Francisco",
-      price: "$2,50,000",
-      location: "San Francisco",
+      title: "Vila Índico",
+      slug: "vila-indico",
+      price: "18 000 000 MT",
+      location: "Costa do Sol, Maputo",
       image: apartament2
     },
     {
-      title: "Serenity Suites",
-      price: "$2,50,000",
-      location: "Chicago",
+      title: "Casa das Palmeiras",
+      slug: "casa-das-palmeiras",
+      price: "8 750 000 MT",
+      location: "Matola Rio, Maputo",
       image: apartament3
     },
     {
-      title: "Central Square",
-      price: "$2,50,000",
-      location: "Los Angeles",
+      title: "Residência Baobá",
+      slug: "residencia-baoba",
+      price: "14 200 000 MT",
+      location: "Sommerschield, Maputo",
       image: apartment4
     },
     {
-      title: "Vista Verde",
-      price: "$2,50,000",
-      location: "San Francisco",
+      title: "Jardins da Matola",
+      slug: "jardins-da-matola",
+      price: "7 900 000 MT",
+      location: "Matola A, Matola",
       image: apartment5
     },
     {
-      title: "Serenity Suites",
-      price: "$2,50,000",
-      location: "Chicago",
+      title: "Vista da Baía",
+      slug: "vista-da-baia",
+      price: "10 500 000 MT",
+      location: "Miramar, Maputo",
       image: apartament6
     },
     
@@ -75,35 +82,35 @@ export const projectsData = [
 
   export const testimonialsData = [
     {
-        name: "Donald Jackman",
-        title: "Marketing Manager",
+        name: "Ana Macuácua",
+        title: "Gestora",
         image: testemunha1,
-        alt: "Portrait of Donald Jackman",
+        alt: "Ana Macuácua",
         rating: 5,
-        text: "From the very first meeting, they understood my vision and helped me find the perfect property. Their attention to detail and commitment to client satisfaction is unmatched."
+        text: "Encontrámos uma casa perto da escola dos nossos filhos e conseguimos visitar o imóvel ao sábado."
     },
     {
-        name: "Richard Nelson",
-        title: "UI/UX Designer",
+        name: "Rui Nhantumbo",
+        title: "Designer",
         image: testemunha2,
-        alt: "Portrait of Richard Nelson",
+        alt: "Rui Nhantumbo",
         rating: 4,
-        text: "From the very first meeting, they understood my vision and helped me find the perfect property. Their attention to detail and commitment to client satisfaction is unmatched."
+        text: "Recebi as opções com os valores em meticais e foi fácil comparar as rendas na Matola."
     },
     {
-        name: "James Washington",
-        title: "Co-Founder",
+        name: "Celina Mucavele",
+        title: "Empresária",
         image: testemunha3,
-        alt: "Portrait of James Washington",
+        alt: "Celina Mucavele",
         rating: 5,
-        text: "From the very first meeting, they understood my vision and helped me find the perfect property. Their attention to detail and commitment to client satisfaction is unmatched."
+        text: "A equipa explicou os passos da venda e manteve-me informada depois de cada visita."
     },
     {
-        name: "Bruce Wayne",
-        title: "Lawyer",
-        image: testemunha1,
-        alt: "Portrait of Alice Smith",
+        name: "Paulo Langa",
+        title: "Advogado",
+        image: testemunha4,
+        alt: "Paulo Langa",
         rating: 5,
-        text: "From the very first meeting, they understood my vision and helped me find the perfect property. Their attention to detail and commitment to client satisfaction is unmatched."
+        text: "Pude comparar bairros e escolher uma casa com um percurso mais curto até ao trabalho."
     }
 ];

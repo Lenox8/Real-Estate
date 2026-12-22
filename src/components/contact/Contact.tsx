@@ -1,39 +1,28 @@
+import Navbar from "../navbar/Navbar"
+import { Input } from "../ui/input"
+import { Button } from "../ui/button"
+import { useEffect, useState } from "react"
 
-import Navbar from "../navbar/Navbar";
-import { Input } from "../ui/input";
-import { Button } from "../ui/button";
-
-const Contact = () => {
+export default function Contact() {
+  useEffect(() => window.scrollTo({ top: 0, behavior: "instant" }), [])
+  const [error, setError] = useState(false)
   return (
-    <div
-      className="min-h-screen bg-cover bg-center w-full overflow-hidden mx-auto px-6 py-12"
-      style={{ backgroundImage: "url('/contactuUsBg.jpg')" }}
-    >
+    <div className="min-h-svh bg-neutral-900 bg-[linear-gradient(#0009,#0009),url('/contactuUsBg.jpg')] bg-cover bg-center">
       <Navbar />
-      <div className="flex flex-col gap-4 items-center mt-15 text-[34px] md:text-[50px] lg:text-[64px]">
-        <h1>Contact Us</h1>
-        <Input
-          placeholder="Enter your name"
-          type="name"
-          required
-          className="w-[350px] md:w-[450px] lg:w-[550px] border-2 border-black/50 "
-        />
-        <Input
-          placeholder="Enter your name"
-          type="email"
-          required
-          className="w-[350px] md:w-[450px] lg:w-[550px] border-2 border-black/50 "
-        />
-        <textarea
-          placeholder="Enter a message"
-          className=" border-2 border-black/50 w-[350px] h-[350px] md:w-[450px] md:h-[450px] lg:w-[550px] lg:h-[550px] text-[19px] capitalize"
-        />
-        <Button size='lg' variant='outline' className="w-[200px] cursor-pointer">
-            Send
-        </Button>
-      </div>
+      <main className="wrap-site py-12">
+        <form className="mx-auto grid max-w-lg gap-5 rounded-2xl bg-white p-6 sm:p-10"
+          onSubmit={event => { event.preventDefault(); setError(true) }}>
+          <h1 className="text-3xl font-semibold tracking-tight">Fale connosco</h1>
+          <p className="text-sm text-stone-600">Formulário de demonstração. O envio está indisponível.</p>
+          <label>Nome<Input className="field" autoComplete="name" required pattern=".*\S.*" title="Indique o seu nome" /></label>
+          <label>Endereço de email<Input type="email" className="field" autoComplete="email" required /></label>
+          <label>Mensagem (opcional)
+            <textarea className="field min-h-32 w-full rounded-md border p-3" placeholder="Que imóvel ou bairro lhe interessa?" />
+          </label>
+          <Button className="h-12 rounded-full">Enviar mensagem</Button>
+          {error && <p role="alert" className="text-red-800">A mensagem não foi enviada. Copie o texto antes de sair.</p>}
+        </form>
+      </main>
     </div>
-  );
-};
-
-export default Contact;
+  )
+}

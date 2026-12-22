@@ -1,7 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
 
-@plugin 'tailwindcss-animate';
 @import "tailwindcss";
+@plugin "tailwindcss-animate";
 
 
 @custom-variant dark (&:is(.dark *));
@@ -56,8 +56,8 @@ body{
     --card-foreground: oklch(0.145 0 0);
     --popover: oklch(1 0 0);
     --popover-foreground: oklch(0.145 0 0);
-    --primary: oklch(0.205 0 0);
-    --primary-foreground: oklch(0.985 0 0);
+    --primary: #c4f564;
+    --primary-foreground: #17200e;
     --secondary: oklch(0.97 0 0);
     --secondary-foreground: oklch(0.205 0 0);
     --muted: oklch(0.97 0 0);
@@ -67,7 +67,7 @@ body{
     --destructive: oklch(0.577 0.245 27.325);
     --border: oklch(0.922 0 0);
     --input: oklch(0.922 0 0);
-    --ring: oklch(0.708 0 0);
+    --ring: #426410;
     --chart-1: oklch(0.646 0.222 41.116);
     --chart-2: oklch(0.6 0.118 184.704);
     --chart-3: oklch(0.398 0.07 227.392);
@@ -124,4 +124,39 @@ body{
   body {
     @apply bg-background text-foreground;
     }
+}
+@layer base {
+  html { scroll-behavior: smooth; }
+  h2 { @apply text-3xl font-medium tracking-[-.045em] sm:text-4xl lg:text-5xl; }
+  button, a { @apply transition-colors duration-200; }
+  button:enabled { cursor: pointer; }
+  button:enabled:active, a:active { opacity: .85; }
+}
+
+@layer components {
+  .wrap-site { width: min(90%, 1280px); margin-inline: auto; }
+  .section-space { @apply py-14 lg:py-20; }
+  .nav-link { @apply flex min-h-11 items-center underline-offset-8 hover:underline; }
+  .field { @apply mt-2 min-h-12 border-stone-500 text-base placeholder:text-stone-600; }
+}
+
+.photo-shade {
+  background: linear-gradient(180deg, #0009, transparent 32%, transparent 65%, #000a),
+              linear-gradient(90deg, #07110fbb, #07110f8c 43%, #07110f12 85%);
+}
+@media (max-width: 767px) {
+  .photo-shade { background: #07110f99; }
+}
+button, a[data-slot], a.inline-flex { min-height: 44px; }
+:is(a, button, input, textarea):focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px #243419, inset 0 0 0 2px #243419;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0s !important;
+    animation-duration: .01ms !important;
+  }
 }

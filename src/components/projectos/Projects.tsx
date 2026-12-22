@@ -1,49 +1,44 @@
-import { projectsData } from "@/assets/assets";
+import { projectsData } from "@/assets/assets"
+import { ArrowUpRight, MapPin, ImageOff } from "lucide-react"
+import { Link } from "react-router-dom"
+import { useState } from "react"
 
-const Projects = () => {
+function PropertyPhoto({ src }: { src: string }) {
+  const [status, setStatus] = useState("loading")
   return (
-    <section
-      className="relative mt-20 mx-auto container px-6 py-12 flex flex-col items-center justify-center gap-10 mb-20"
-      id="projects"
-    >
-      <div
-        className="text-[30px] md:text-[50px] lg:text-[64px] select-none text-center font-semibold"
-        data-aos="fade-up"
-      >
-        <h1>
-          Projects <span className="border-b-4 border-gray-500">Completed</span>
-        </h1>
-      </div>
-      <p className="max-w-[500px] text-[18px] md:text-[21px] text-center text-gray-700">
-        Crafting Spaces, Building Legacies — Explore Our Portfolio
-      </p>
+    <div className="grid aspect-[4/3] place-items-center overflow-hidden rounded-2xl bg-stone-100">
+      {status === "error" ? <p className="flex gap-2"><ImageOff /> Imagem indisponível</p> :
+        <img src={src} alt="" loading="lazy" onLoad={() => setStatus("ready")} onError={() => setStatus("error")}
+          className={`size-full object-cover transition-transform duration-300 group-hover:scale-105 ${status === "loading" ? "animate-pulse bg-stone-200" : ""}`} />}
+    </div>
+  )
+}
 
-      {/* Grid de projetos */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 md:gap-8 w-full">
-        {projectsData.map((item, index) => (
-          <div
-            key={index}
-            className="relative overflow-hidden rounded-lg shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer"
-          >
-            <img
-              data-aos="fade-down-right"
-              src={item.image}
-              alt={item.title}
-              className="w-full h-[250px] md:h-[300px] lg:h-[350px]  rounded-lg transition-transform duration-300"
-            />
-            <div className="absolute bottom-0 left-0 w-full bg-white/50 text-black p-3 md:p-4 ">
-              <h2 className="text-[16px] md:text-[18px] font-semibold truncate">
-                {item.title}
-              </h2>
-              <p className="text-[12px] md:text-[14px] text-black">
-                {item.price} | {item.location}
-              </p>
-            </div>
-          </div>
+export default function Projects() {
+  return (
+    <section id="projects" className="wrap-site section-space">
+      <div className="mb-8 flex flex-wrap items-end justify-between gap-3">
+        <h2>Imóveis em destaque</h2>
+        <p className="text-sm text-stone-600">Imóveis e preços ilustrativos em meticais</p>
+      </div>
+      {!projectsData.length && <p role="status">De momento, não há imóveis disponíveis.</p>}
+      <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+        {projectsData.map(item => (
+          <article data-aos="fade" key={item.slug}>
+            <Link to={`/imoveis/${item.slug}`} className="group block rounded-2xl">
+              <PropertyPhoto src={item.image} />
+              <div className="mt-5 flex items-center justify-between gap-2">
+                <h3 className="text-xl font-semibold tracking-tight">{item.title}</h3>
+                <span className="grid size-11 shrink-0 place-items-center rounded-full border border-stone-300 group-hover:bg-primary group-focus-visible:bg-primary">
+                  <ArrowUpRight size={20} />
+                </span>
+              </div>
+              <p className="flex items-center gap-1 text-sm text-stone-600"><MapPin size={16} />{item.location}</p>
+              <p className="mt-3 font-semibold">{item.price}</p>
+            </Link>
+          </article>
         ))}
       </div>
     </section>
-  );
-};
-
-export default Projects;
+  )
+}
